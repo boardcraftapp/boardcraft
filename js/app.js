@@ -1068,7 +1068,21 @@ function toggleTip(i) {
   if (link && link.signedIn) toast("You're signed in. Welcome!");
   if (link && link.error) toast("That sign-in link didn't work (" + link.error + "). Please request a new one.");
   if (/[?&]paid=1/.test(location.search)) {
-    toast("Thank you for buying BoardCraft Extras! Sign in with the email you paid with. We'll unlock your Extras shortly.");
+    // Stripe tells our server about the payment within a few seconds; then has_extras() turns true.
+    if (Account.signedIn()) {
+      toast("Thank you for buying BoardCraft Extras! Unlocking now...");
+      var tries = 0;
+      (function poll() {
+        Account.refresh().then(function (yes) {
+          if (yes) return toast("Extras unlocked. Enjoy!");
+          if (++tries < 6) return setTimeout(poll, 5000);
+          toast("Payment received. If Extras aren't on in a minute, make sure you signed in with the email you paid with.");
+        });
+      })();
+    } else {
+      toast("Thank you for buying BoardCraft Extras! Sign in with the email you paid with and your Extras turn on.");
+      openSignIn();
+    }
     try {
       history.replaceState(null, "", location.pathname + location.hash);
     } catch (e) {}
