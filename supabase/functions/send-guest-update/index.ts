@@ -70,14 +70,14 @@ Deno.serve(async (req) => {
   const link = okOrigin(origin) ? origin + "/?rsvp=" + ev.invite_token : "https://boardcraft-ten.vercel.app/?rsvp=" + ev.invite_token;
   const when = [fmtDate(ev.event_date), fmtTime(ev.start_time)].filter(Boolean).join(" at ");
   const details = [when, ev.location].filter(Boolean).map((x) => esc(x)).join("<br>");
-  const html = (name: string) => `<!doctype html><html><body style="margin:0;background:#f5f3fa;font-family:Helvetica,Arial,sans-serif;color:#1f1a2e">
+  const html = (name: string) => `<!doctype html><html><body style="margin:0;background:#1a1420;font-family:Helvetica,Arial,sans-serif;color:#1f1a2e">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px">
-<div style="background:#d63c74;color:#fff;border-radius:18px 18px 0 0;padding:22px 24px"><div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.9">An update about</div><div style="font-size:26px;font-weight:800;margin-top:4px">${esc(party)}</div>${details ? `<div style="margin-top:8px;font-size:15px">${details}</div>` : ""}</div>
+<div style="background:#0f4a43;background:linear-gradient(140deg,#0f4a43,#2a1d3a);color:#f3ece4;border-radius:18px 18px 0 0;padding:22px 24px"><div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.9">An update about</div><div style="font-family:Georgia,serif;font-style:italic;font-size:28px;margin-top:4px">${esc(party)}</div>${details ? `<div style="margin-top:8px;font-size:15px">${details}</div>` : ""}</div>
 <div style="background:#fff;border-radius:0 0 18px 18px;padding:22px 24px;font-size:16px;line-height:1.55">
 ${name ? `<p style="margin:0 0 12px">Hi ${esc(name.split(" ")[0])},</p>` : ""}<div style="white-space:pre-wrap">${esc(message)}</div>
-<p style="margin:22px 0 0"><a href="${esc(link)}" style="display:inline-block;background:#3fc1a5;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px">See the invite or change your RSVP</a></p>
+<p style="margin:22px 0 0"><a href="${esc(link)}" style="display:inline-block;background:#d9b26f;color:#1a1420;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px">See the invite or change your RSVP</a></p>
 </div>
-<p style="font-size:12px;color:#5d5670;text-align:center;margin-top:16px">You're getting this because you asked for updates when you RSVP'd. Reply to this email to reach your host.<br>To stop updates, open the invite and uncheck "Email me updates".<br>Sent with BoardCraft by Quinn &amp; Co.</p>
+<p style="font-size:12px;color:#b7a9b8;text-align:center;margin-top:16px">You're getting this because you asked for updates when you RSVP'd. Reply to this email to reach your host.<br>To stop updates, open the invite and uncheck "Email me updates".<br>Sent with BoardCraft by Quinn &amp; Co.</p>
 </div></body></html>`;
   const text = (name: string) => `${name ? "Hi " + name.split(" ")[0] + ",\n\n" : ""}${message}\n\n${party}${when ? "\n" + when : ""}${ev.location ? "\n" + ev.location : ""}\n\nSee the invite or change your RSVP: ${link}\n\nYou're getting this because you asked for updates when you RSVP'd. Reply to reach your host. To stop updates, open the invite and uncheck "Email me updates".`;
 

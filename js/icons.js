@@ -34,5 +34,12 @@ function icon(name, size) {
   );
 }
 // The BoardCraft sunrise: an orange sun with one ray in each confetti color.
+// Horizon Sparkle: a gold sun rising on a fine line, one pink and one emerald sparkle (Velvet Hour, chosen 2026-12-02).
 var SUN_SVG =
-  '<svg class="sun" viewBox="0 0 32 20" aria-hidden="true"><path d="M9 19a7 7 0 0 1 14 0z" fill="#ff8a3d"/><g stroke-width="2.6" stroke-linecap="round"><path d="M16 1.8v5" stroke="#ffd23f"/><path d="M6.2 5.6l3 3" stroke="#d63c74"/><path d="M25.8 5.6l-3 3" stroke="#3fc1a5"/><path d="M1.8 14.5h3.6" stroke="#9b8cf2"/><path d="M26.6 14.5h3.6" stroke="#d63c74"/></g></svg>';
+  '<svg class="sun" viewBox="0 0 100 60" aria-hidden="true">' +
+  '<path d="M34 55a16 16 0 0 1 32 0z" fill="#d9b26f"/>' +
+  '<line x1="14" y1="56" x2="86" y2="56" stroke="#d9b26f" stroke-width="1.6" stroke-linecap="round"/>' +
+  '<path d="M28 55a22 22 0 0 1 44 0" fill="none" stroke="#d9b26f" stroke-width="1" opacity=".7"/>' +
+  '<path d="M76 21Q76 28 83 28Q76 28 76 35Q76 28 69 28Q76 28 76 21z" fill="#ff5d8f"/>' +
+  '<path d="M24 31Q24 36 29 36Q24 36 24 41Q24 36 19 36Q24 36 24 31z" fill="#34c38f"/>' +
+  '<path d="M62 11Q62 14 65 14Q62 14 62 17Q62 14 59 14Q62 14 62 11z" fill="#d9b26f"/></svg>';

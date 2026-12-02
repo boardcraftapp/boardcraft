@@ -509,7 +509,7 @@ function renderRsvp(mode) {
     box.innerHTML = '<div class="rsvp-card"><h2>This invitation link isn\'t working.</h2><p>Please ask your host to send it again.</p></div>';
     return;
   }
-  var brand = '<div class="rsvp-brand"><span class="logo small-logo">BoardCraft<span class="logo-sun">' + SUN_SVG + "</span></span></div>";
+  var brand = '<div class="rsvp-brand"><span class="logo small-logo" aria-label="BoardCraft">BoardCra<span class="logo-f">f<span class="logo-sun">' + SUN_SVG + "</span></span>t</span></div>";
   var foot = '<p class="rsvp-foot">Your answers are only shared with your host. <br>Planned with BoardCraft · <a href="' + location.pathname + '">Plan your own party</a></p>';
   if (mode === "thanks") {
     var msg = { yes: "Yay, see you there!", maybe: "Thanks! Let your host know when you're sure.", no: "Thanks for letting your host know. You'll be missed!" }[rsvpAnswer.status] || "Thanks!";
