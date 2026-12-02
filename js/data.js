@@ -171,7 +171,7 @@ var flavorColors = {
   crunchy: "#4A6741",
 };
 // Tools tab. Each "q" is an Amazon search; the store's Associates tag is added by amazonLink().
-// To point an item at one specific product later, replace "q" with "url": "https://www.amazon.com/dp/...".
+// To point an item at one specific product, replace "q" with "url": a SiteStripe link (https://amzn.to/...) or https://www.amazon.com/dp/....
 var AMAZON_TAG = "882803f-20";
 var toolsList = [
   { icon: "&#x1F381;", name: "Starter kit: board + knives", desc: "A board and knife set together, the easiest way to start.", cat: "Starter kit", q: "charcuterie+board+and+knife+set" },
@@ -187,6 +187,8 @@ var toolsList = [
   { icon: "&#x1F9FA;", name: "Grazing table liners", desc: "Butcher paper rolls for lining a grazing table.", cat: "Supplies", q: "butcher+paper+roll+18+inch" },
 ];
 function amazonLink(tool) {
+  // SiteStripe links (amzn.to, or ones that already carry a tag) are used exactly as Amazon gave them.
+  if (tool.url && (/^https:\/\/amzn\.to\//.test(tool.url) || /[?&]tag=/.test(tool.url))) return tool.url;
   if (tool.url) return tool.url + (tool.url.indexOf("?") > -1 ? "&" : "?") + "tag=" + AMAZON_TAG;
   return "https://www.amazon.com/s?k=" + tool.q + "&tag=" + AMAZON_TAG;
 }
