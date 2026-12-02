@@ -170,25 +170,28 @@ var flavorColors = {
   creamy: "#8B6914",
   crunchy: "#4A6741",
 };
-// Tools tab. Each "q" is an Amazon search; the store's Associates tag is added by amazonLink().
+// Tools tab. Each item lists Lynn's picks (Amazon Associates links that already carry her tag).
+// An item can instead have "q" (an Amazon search) or "url"; amazonLink() adds the tag to those.
 // To point an item at one specific product, replace "q" with "url": a SiteStripe link (https://amzn.to/...) or https://www.amazon.com/dp/....
 var AMAZON_TAG = "882803f-20";
 var toolsList = [
-  { icon: "&#x1F381;", name: "Starter kit: board + knives", desc: "A board and knife set together, the easiest way to start.", cat: "Starter kit", url: "https://www.amazon.com/dp/B08P4BGYJ7" },
-  { icon: "&#x1FAB5;", name: "Wood charcuterie boards", desc: "Acacia, walnut, and maple boards in various sizes.", cat: "Boards", q: "acacia+charcuterie+board+with+handle" },
-  { icon: "&#x2B1B;", name: "Slate serving boards", desc: "Elegant dark slate for high-contrast presentation.", cat: "Boards", q: "slate+cheese+board+with+chalk" },
-  { icon: "&#x1F52A;", name: "Cheese knives set", desc: "Spreaders, chisels, and slicers for every texture.", cat: "Knives", q: "cheese+knife+set+wood+handle" },
-  { icon: "&#x1F37D;", name: "Mini ramekins & bowls", desc: "For olives, jams, honey, and dips.", cat: "Serveware", q: "ceramic+ramekins+dip+bowls+set" },
-  { icon: "&#x1F9C5;", name: "Charcuterie picks & forks", desc: "Small picks for easy grabbing.", cat: "Serveware", q: "bamboo+cocktail+picks+knotted" },
-  { icon: "&#x1FAD9;", name: "Small glass jars", desc: "Perfect for portioned condiments.", cat: "Serveware", q: "small+glass+jars+with+lids+honey" },
-  { icon: "&#x1F4C4;", name: "Parchment & wax paper", desc: "For lining boards and presentation.", cat: "Supplies", q: "parchment+paper+sheets+precut" },
+  { icon: "&#x1F381;", name: "Starter kit: board + knives", desc: "A board and knife set together, the easiest way to start.", cat: "Starter kit", picks: [{ name: "SMIRLY bamboo board set with knives", url: "https://link.amazon/B07NcfPze" }] },
+  { icon: "&#x1FAB5;", name: "Wood charcuterie boards", desc: "Wood boards and plates in different shapes and sizes.", cat: "Boards", picks: [{ name: "Scalloped farmhouse board", url: "https://link.amazon/B0aBX4Toi" }, { name: "Toscana appetizer plates", url: "https://link.amazon/B07cnxPDr" }, { name: "Grazerie essential board", url: "https://link.amazon/B03PUhA6n" }] },
+  { icon: "&#x2B1B;", name: "Slate serving boards", desc: "Elegant dark slate for high-contrast presentation.", cat: "Boards", picks: [{ name: "MAPRIAL slate cheese boards", url: "https://link.amazon/B0cdlrZ1R" }, { name: "Large slate platter, 16 x 12 in", url: "https://link.amazon/B0fOmpFMc" }] },
+  { icon: "&#x1F52A;", name: "Cheese prep & cheese knives", desc: "Spreaders, slicers, wires and knives for every texture.", cat: "Knives", picks: [{ name: "WoneNice cheese knives + markers", url: "https://link.amazon/B0eRAzkC5" }, { name: "Aeon cheese wire slicer", url: "https://link.amazon/B03exW0Df" }, { name: "Zyliss cheese knife", url: "https://link.amazon/B019XgWSB" }, { name: "ICOSA Living accessories set", url: "https://link.amazon/B0av6EEny" }, { name: "Astercook knife set", url: "https://link.amazon/B07D4g0In" }] },
+  { icon: "&#x1F37D;", name: "Mini ramekins & bowls", desc: "For olives, jams, honey and dips.", cat: "Serveware", picks: [{ name: "Mora ceramic ramekins", url: "https://link.amazon/B00Z7OsXG" }, { name: "Le Creuset pinch bowls", url: "https://link.amazon/B072Vo4AF" }, { name: "Muso wood dip bowls", url: "https://link.amazon/B02XKxANA" }, { name: "Lyellfe dipping bowls", url: "https://link.amazon/B0h5YyNqC" }] },
+  { icon: "&#x1F9C5;", name: "Charcuterie picks & forks", desc: "Small picks for easy grabbing.", cat: "Serveware", picks: [{ name: "Appetizer picks", url: "https://link.amazon/B03MbCcfu" }, { name: "HXYCNNA cocktail picks", url: "https://link.amazon/B070JXQOw" }] },
+  { icon: "&#x1FAD9;", name: "Small glass jars", desc: "Perfect for portioned condiments.", cat: "Serveware", picks: [{ name: "Mini jars with lids", url: "https://link.amazon/B0gmAUICS" }, { name: "Syntic mini jars", url: "https://link.amazon/B086UQlwr" }] },
+  { icon: "&#x1F4C4;", name: "Parchment & wax paper", desc: "For lining boards and presentation.", cat: "Supplies", picks: [{ name: "SMARTAKE precut parchment, 200 sheets", url: "https://link.amazon/B0ect63x9" }, { name: "SMARTAKE unbleached parchment", url: "https://link.amazon/B05bQACTE" }] },
   { icon: "&#x1F33F;", name: "Fresh herb bundles", desc: "Rosemary, thyme, sage. The cheapest visual upgrade: pick them up with your groceries.", cat: "Garnishes" },
-  { icon: "&#x1F3F7;", name: "Mini chalk labels", desc: "Label cheeses and meats like a pro.", cat: "Supplies", q: "mini+chalkboard+cheese+markers" },
-  { icon: "&#x1F9FA;", name: "Grazing table liners", desc: "Butcher paper rolls for lining a grazing table.", cat: "Supplies", q: "butcher+paper+roll+18+inch" },
+  { icon: "&#x1F3F7;", name: "Mini chalk labels", desc: "Label cheeses and meats like a pro.", cat: "Supplies", picks: [{ name: "Mini chalkboard signs", url: "https://link.amazon/B03hg6NY9" }, { name: "Chalk labels, second pick", url: "https://link.amazon/A00qcxtap" }] },
+  { icon: "&#x1F9FA;", name: "Grazing table liners", desc: "Butcher paper for lining a grazing table.", cat: "Supplies", picks: [{ name: "Brown kraft butcher paper roll", url: "https://link.amazon/B0hEgnIE7" }] },
+  { icon: "&#x1F944;", name: "Serving tools", desc: "Spoons, tongs and little utensils for serving.", cat: "Serveware", picks: [{ name: "Stainless serving set", url: "https://link.amazon/B0c1XbVvL" }, { name: "Charcuterie utensils + picks", url: "https://link.amazon/B0hO4kCve" }] },
+  { icon: "&#x1F942;", name: "Fun party & hosting essentials", desc: "Drinkware, a drink dispenser and festive extras.", cat: "Hosting", picks: [{ name: "Mumufy holiday charcuterie set", url: "https://link.amazon/B07lB1113" }, { name: "Kzovone serving utensils", url: "https://link.amazon/B05GNXZfU" }, { name: "Buaic beverage dispenser", url: "https://link.amazon/B0gdW0VdA" }, { name: "Crystal glasses", url: "https://link.amazon/B0bOewbpo" }, { name: "OJA celebration pick", url: "https://link.amazon/B0dST33Rk" }, { name: "Tulip champagne glasses", url: "https://link.amazon/B0efHgPvf" }] },
 ];
 function amazonLink(tool) {
   // SiteStripe links (amzn.to, or ones that already carry a tag) are used exactly as Amazon gave them.
-  if (tool.url && (/^https:\/\/amzn\.to\//.test(tool.url) || /[?&]tag=/.test(tool.url))) return tool.url;
+  if (tool.url && (/^https:\/\/(amzn\.to|link\.amazon)\//.test(tool.url) || /[?&]tag=/.test(tool.url))) return tool.url;
   if (tool.url) return tool.url + (tool.url.indexOf("?") > -1 ? "&" : "?") + "tag=" + AMAZON_TAG;
   return "https://www.amazon.com/s?k=" + tool.q + "&tag=" + AMAZON_TAG;
 }
