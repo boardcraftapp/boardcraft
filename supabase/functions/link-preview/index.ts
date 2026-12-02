@@ -43,7 +43,7 @@ async function fetchPage(start: URL) {
       redirect: "manual",
       signal: AbortSignal.timeout(6000),
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; BoardCraftPreview/1.0; +https://boardcraftapp.com)",
+        "User-Agent": "Mozilla/5.0 (compatible; BoardCraftPreview/1.0; +https://www.boardcraftapp.com)",
         Accept: "text/html,application/xhtml+xml",
       },
     });

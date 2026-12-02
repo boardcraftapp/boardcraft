@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
   if (!list.length) return json({ error: "no_guests" }, 400);
 
   const party = String(ev.name || "Your party").replace(/["<>\r\n]/g, "").slice(0, 60);
-  const link = okOrigin(origin) ? origin + "/?rsvp=" + ev.invite_token : "https://boardcraftapp.com/?rsvp=" + ev.invite_token;
+  const link = okOrigin(origin) ? origin + "/?rsvp=" + ev.invite_token : "https://www.boardcraftapp.com/?rsvp=" + ev.invite_token;
   const when = [fmtDate(ev.event_date), fmtTime(ev.start_time)].filter(Boolean).join(" at ");
   const details = [when, ev.location].filter(Boolean).map((x) => esc(x)).join("<br>");
   const html = (name: string) => `<!doctype html><html><body style="margin:0;background:#1a1420;font-family:Helvetica,Arial,sans-serif;color:#1f1a2e">
