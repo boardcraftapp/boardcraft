@@ -174,7 +174,7 @@ var flavorColors = {
 // To point an item at one specific product, replace "q" with "url": a SiteStripe link (https://amzn.to/...) or https://www.amazon.com/dp/....
 var AMAZON_TAG = "882803f-20";
 var toolsList = [
-  { icon: "&#x1F381;", name: "Starter kit: board + knives", desc: "A board and knife set together, the easiest way to start.", cat: "Starter kit", q: "charcuterie+board+and+knife+set" },
+  { icon: "&#x1F381;", name: "Starter kit: board + knives", desc: "A board and knife set together, the easiest way to start.", cat: "Starter kit", url: "https://www.amazon.com/dp/B08P4BGYJ7" },
   { icon: "&#x1FAB5;", name: "Wood charcuterie boards", desc: "Acacia, walnut, and maple boards in various sizes.", cat: "Boards", q: "acacia+charcuterie+board+with+handle" },
   { icon: "&#x2B1B;", name: "Slate serving boards", desc: "Elegant dark slate for high-contrast presentation.", cat: "Boards", q: "slate+cheese+board+with+chalk" },
   { icon: "&#x1F52A;", name: "Cheese knives set", desc: "Spreaders, chisels, and slicers for every texture.", cat: "Knives", q: "cheese+knife+set+wood+handle" },
