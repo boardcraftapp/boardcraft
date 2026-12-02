@@ -578,6 +578,23 @@ input,select,textarea{background-color:var(--card);color:var(--ink);border-color
 input::placeholder,textarea::placeholder{color:#8a7d8c}
 input[type=date]{color-scheme:dark}
 .c-coral.tile,.tile.c-coral{color:#ff8fae}
+.c-rose{background:linear-gradient(140deg,#0f4a43,#2a1d3a);color:#e8c987}
+.inspo-grid{columns:2;column-gap:10px}
+@media(min-width:640px){.inspo-grid{columns:3}}
+.inspo-card{break-inside:avoid;margin-bottom:10px;background:var(--card);border:1px solid var(--light);border-radius:14px;overflow:hidden;display:inline-block;width:100%}
+.inspo-card img{display:block;width:100%;height:auto;background:var(--warm)}
+.inspo-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:1rem;background:linear-gradient(140deg,#0f4a43,#2a1d3a);color:var(--pearl);text-decoration:none;font-size:0.8rem;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.inspo-fallback{display:none}
+.inspo-card.noimg img{display:none}.inspo-card.noimg .inspo-fallback{display:flex}
+.inspo-meta{position:relative;padding:8px 34px 8px 10px}
+.inspo-title{font-size:0.82rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.inspo-site{font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+.inspo-note{width:100%;margin-top:6px;border:none;border-bottom:1px dashed var(--light);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:2px 0;resize:vertical;min-height:1.6em}
+.inspo-note:focus{outline:none;border-bottom-color:var(--accent)}
+.inspo-meta .todo-del{position:absolute;right:4px;top:6px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(243,236,228,.25);border-top-color:var(--accent);animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.inspo-empty p{line-height:1.5}
 </style>
 </head>
 <body>
@@ -595,6 +612,7 @@ input[type=date]{color-scheme:dark}
     <button class="tab" data-tab="visual" onclick="switchTab('visual')"><span class="tab-icon" data-icon="style"></span>Style</button>
     <button class="tab" data-tab="recipes" onclick="switchTab('recipes')"><span class="tab-icon" data-icon="recipes"></span>Recipes</button>
     <button class="tab" data-tab="guests" onclick="switchTab('guests')"><span class="tab-icon" data-icon="guests"></span>Guests</button>
+    <button class="tab" data-tab="inspo" onclick="switchTab('inspo')"><span class="tab-icon" data-icon="inspo"></span>Inspiration</button>
     <button class="tab" data-tab="shop" onclick="switchTab('shop')"><span class="tab-icon" data-icon="shop"></span>Shopping</button>
     <button class="tab" data-tab="cost" onclick="switchTab('cost')"><span class="tab-icon" data-icon="cost"></span>Cost</button>
     <button class="tab" data-tab="flavor" onclick="switchTab('flavor')"><span class="tab-icon" data-icon="flavor"></span>Flavor</button>
@@ -606,6 +624,7 @@ input[type=date]{color-scheme:dark}
   <div id="home" class="panel active"></div>
   <div id="recipes" class="panel"><div id="recipesBody"></div></div>
   <div id="guests" class="panel"><div id="guestsBody"></div></div>
+  <div id="inspo" class="panel"><div id="inspoBody"></div></div>
   <div id="calc" class="panel">
     <div class="calc-grid">
       <div class="card"><h3>Guest count</h3><p class="card-hint">Type a number or use + and &minus;</p><div class="guest-control"><button class="guest-btn" onclick="adjustGuests(-1)">&#8722;</button><input class="guest-num" id="guestNum" type="number" inputmode="numeric" min="0" max="2000" value="0" aria-label="Number of guests" onchange="setGuests(this.value)" onfocus="this.select()"><button class="guest-btn" onclick="adjustGuests(1)">+</button></div></div>
@@ -780,6 +799,7 @@ input[type=date]{color-scheme:dark}
 <script src="js/parties.js"></script>
 <script src="js/recipes.js"></script>
 <script src="js/guests.js"></script>
+<script src="js/inspo.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

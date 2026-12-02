@@ -56,6 +56,7 @@ function switchTab(t) {
   if (t === "home") renderHome();
   if (t === "recipes") renderRecipes();
   if (t === "guests") loadGuests();
+  if (t === "inspo") renderInspo();
   if (t === "shop") renderMenuShopList();
   if (t === "community") {
     updateShareCount();

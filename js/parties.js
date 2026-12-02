@@ -106,7 +106,7 @@ var HOME_TILES = [
   { tab: "shop", label: "Shopping list", icon: "shop", color: "mint" },
   { tab: "cost", label: "Cost", icon: "cost", color: "ink" },
   { tab: "guests", label: "Guests & RSVPs", icon: "guests", color: "sky" },
-  { soon: true, label: "Inspiration", icon: "inspo" },
+  { tab: "inspo", label: "Inspiration", icon: "inspo", color: "rose" },
   { tab: "tips", label: "Tips & ideas", icon: "tips", color: "coral" },
 ];
 
