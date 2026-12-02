@@ -1,7 +1,7 @@
 // Sign-in and BoardCraft Extras.
 // People sign in with an emailed link (no passwords), using Supabase Auth.
-// Extras ($14.99, one-time) unlock unlimited parties and recipes, recipe scaling, the Style board,
-// Export & print, and sharing to Community.
+// Extras ($14.99, one-time) unlock unlimited parties, recipes, guests and inspiration ideas, email updates
+// to guests, recipe scaling, copying a party, the Style board, Export & print, and sharing to Community.
 // Who has Extras is decided in the database (table extras_buyers, checked by has_extras()),
 // so it can't be switched on from the browser.
 
@@ -305,7 +305,7 @@ function paywallHtml(what) {
     " is part of BoardCraft Extras</h3>" +
     "<p>One payment of <strong>" +
     EXTRAS_PRICE +
-    "</strong>, yours to keep. Unlocks unlimited parties and recipes, scaling recipes to your guest count, copying a party, the Style board with real food photos, Export &amp; print, and sharing your boards to Community.</p>" +
+    "</strong>, yours to keep. Unlocks unlimited parties, recipes, guests and inspiration ideas, email updates to your guests, scaling recipes to your guest count, copying a party, the Style board with real food photos, Export &amp; print, and sharing your boards to Community.</p>" +
     '<div class="paywall-actions">' +
     buy +
     "</div>" +
