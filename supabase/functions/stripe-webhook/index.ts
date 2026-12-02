@@ -41,7 +41,8 @@ Deno.serve(async (req) => {
   const types = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
   if (!types.includes(event.type)) return new Response("ignored", { status: 200 });
   const s = event.data?.object || {};
-  if (s.payment_status !== "paid") return new Response("not paid yet", { status: 200 });
+  // "no_payment_required" covers a 100% discount code.
+  if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") return new Response("not paid yet", { status: 200 });
   const email = String(s.customer_details?.email || s.customer_email || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     console.error("paid checkout without a usable email", s.id);
