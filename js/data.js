@@ -113,10 +113,10 @@ var boardItemDefs = {
 };
 var foodIcons = {
   meats: { emoji: "&#x1F969;", bg: "#FDEEE8" },
-  cheeses: { emoji: "&#x1F9C0;", bg: "#FDF8E8" },
-  produce: { emoji: "&#x1F347;", bg: "#EEF5E8" },
-  crackers: { emoji: "&#x1FAD3;", bg: "#EEF0F8" },
-  accents: { emoji: "&#x1F36F;", bg: "#F5EEF8" },
+  cheeses: { emoji: "&#x1F9C0;", bg: "#3a311c" },
+  produce: { emoji: "&#x1F347;", bg: "#12352f" },
+  crackers: { emoji: "&#x1FAD3;", bg: "#1b2a40" },
+  accents: { emoji: "&#x1F36F;", bg: "#2c2440" },
   spreads: { emoji: "&#x1FAD9;", bg: "#EEFAF8" },
   specialty: { emoji: "&#x2B50;", bg: "#FEF0E8" },
 };
@@ -210,28 +210,28 @@ var tips = [
   {
     title: "The rule of 3s",
     icon: "&#x1F3A8;",
-    bg: "#FDF5EF",
+    bg: "#3a1a2b",
     content: "Build visual balance with at least 3 meats, 3 cheeses, and 3 accompaniments.",
   },
   {
     title: "Temperature matters",
     blog: 4,
     icon: "&#x1F321;",
-    bg: "#EEF5E8",
+    bg: "#12352f",
     content: "Pull meats and cheeses from the fridge 30-45 minutes before serving.",
   },
   {
     title: "Board sizing guide",
     blog: 0,
     icon: "&#x1F4D0;",
-    bg: "#EEF0F8",
+    bg: "#1b2a40",
     content:
       '<ul><li><strong>1-4 guests:</strong> 10-12" board</li><li><strong>5-10 guests:</strong> 14-16" board</li><li><strong>11-20 guests:</strong> 18"+ plank</li><li><strong>20+ guests:</strong> Grazing table</li></ul>',
   },
   {
     title: "Classic pairings",
     icon: "&#x1F377;",
-    bg: "#F5EEF8",
+    bg: "#2c2440",
     content: "",
     pairings: [
       { cheese: "Brie", pair: "Champagne or Pinot Noir" },
@@ -245,18 +245,29 @@ var tips = [
   {
     title: "Filling the board",
     icon: "&#x2736;",
-    bg: "#FDF8E8",
+    bg: "#3a311c",
     content:
       "Place cheeses first. Add vessels for wet items. Roll or fold meats for height. Fill gaps with produce and nuts.",
   },
   {
     title: "Pro quantity tips",
     icon: "&#x1F4A1;",
-    bg: "#FDF5EF",
+    bg: "#3a1a2b",
     content:
       "<ul><li>Always buy more than you think you need</li><li>Whole grapes look better than cut</li><li>Fresh herbs are the cheapest visual upgrade</li></ul>",
   },
 ];
+// Lynn's tips, by topic (from the BoardCraft Tips & Tricks doc, 2026-12-02). Each item is [bold lead, rest].
+tips.push({ title: "Building the board", icon: "&#x1FAB5;", bg: "#3a2a1c", items: [["Anchor first.", "Place bowls and ramekins on the board before any food, then build around them."], ["Cheese next, then meat.", "Space cheeses evenly so every side of the board has one, then fill the gaps with meats."], ["Make a river.", "Run a line of salami or crackers across the board in an S-curve. It guides the eye and looks abundant."], ["Odd numbers look natural.", "Group items in 3s or 5s instead of pairs."], ["Fill every gap.", "Tuck nuts, berries or dried fruit into empty spots. No wood should show in the middle of the board."], ["Height adds drama.", "Stand a wedge of cheese on its edge, stack crackers in a fan, or put dips in a footed bowl."], ["Color around the clock.", "Put red, green and dark items at different points around the board so it looks balanced from every side."], ["Pre-cut some, leave some whole.", "Slice part of each hard cheese so guests feel free to dig in, and leave a chunk whole for looks."]] });
+tips.push({ title: "Cheese & charcuterie know-how", icon: "&#x1F9C0;", bg: "#3a311c", items: [["Mix textures.", "Aim for one soft (brie), one firm (cheddar or manchego), one crumbly or blue (gorgonzola), and one fun wildcard (smoked gouda or a flavored goat cheese)."], ["Mix milks.", "Cow, goat and sheep cheeses taste different, so one of each adds variety without extra cost."], ["Fold salami into roses.", "Layer slices over the rim of a wine glass, flip it over, and you have a salami rose."], ["Ribbon the prosciutto.", "Loosely fold or ruffle thin meats instead of laying them flat. They look fuller and are easier to grab."], ["One knife per cheese.", "It keeps flavors separate, especially blue cheese."], ["Label everything.", "Small chalk labels help guests with allergies and start conversations."], ["Sweet + salty wins.", "Put honey near blue cheese, fig jam near brie, and grapes near sharp cheddar."], ["Plan for dietary needs.", "Keep gluten-free crackers in their own bowl and add a vegetarian corner (marinated veggies, olives, hummus)."]] });
+tips.push({ title: "Time savers & make-ahead", icon: "&#x23F1;", bg: "#1b2a40", items: [["Prep the night before.", "Slice hard cheeses, wash and dry fruit, and portion dips into ramekins. Cover and refrigerate."], ["Build up to 2 hours ahead.", "Cover the board with damp paper towels and plastic wrap so nothing dries out."], ["Add crackers last.", "Put crackers and bread on just before guests arrive so they stay crisp."], ["Slice apples and pears at the end,", "or toss them with a little lemon juice so they don't brown."], ["Take cheese out 30 to 60 minutes early.", "It tastes best at room temperature."], ["Do a dry run.", "Lay out your empty board and bowls the day before to check what fits."], ["Shop in two trips.", "Pantry items (crackers, nuts, jams) up to a week ahead; fresh items (cheese, fruit, herbs) 1 to 2 days before."], ["Keep a refill tray.", "Prep a second small tray in the fridge so you can top up the board without rebuilding it."]] });
+tips.push({ title: "Washing fruit & vegetables", icon: "&#x1F353;", bg: "#12352f", items: [["The vinegar bath for fragile fruit.", "Soak berries and other delicate fruit briefly in a bowl of water with a splash of white vinegar (about 1 part vinegar to 3 parts water). Rinse thoroughly, then plunge into fresh, clean water so no vinegar taste is left."], ["Dry completely.", "Spread washed fruit on a clean towel or paper towels and let it air-dry. Wet fruit makes crackers soggy and cheese slippery."], ["Wash berries close to serving time.", "Once wet, berries soften and spoil faster. Raspberries are the most delicate, so handle them gently in a single layer."], ["Grapes:", "rinse the whole bunch under cool water, dry, then snip into small clusters with kitchen scissors so guests can grab a few at a time."], ["Apples, pears and stone fruit:", "rub under running water while gently scrubbing the skin, and slice at the last minute."], ["Melons and citrus:", "scrub the rind before cutting or zesting. The knife carries whatever is on the outside into the fruit."], ["Cucumbers, carrots and radishes:", "scrub with a vegetable brush. Cut carrots and radishes stay crisp in a container of cold water in the fridge."], ["Cherry tomatoes and snap peas:", "rinse in a colander and roll dry in a towel."], ["Mushrooms:", "wipe with a damp paper towel instead of soaking. They soak up water like a sponge."], ["Fresh herbs:", "swish in cool water, shake dry, and wrap loosely in a damp paper towel in the fridge until you garnish."], ["Skip the soap.", "Plain water (or your vinegar bath) is all fruit and vegetables need."]] });
+tips.push({ title: "Party planning timeline", icon: "&#x1F4C5;", bg: "#2c2440", items: [["3 to 4 weeks before:", "pick the date, theme and guest list. Send invites (the RSVP link in BoardCraft does this for you)."], ["2 weeks before:", "plan the menu and recipes, and order anything special (a cake, rentals, decor)."], ["1 week before:", "check RSVPs, send a reminder update, and buy pantry items and drinks."], ["2 to 3 days before:", "clean, set up furniture, and pull out serving pieces."], ["1 day before:", "buy fresh food, prep what you can, and set the table."], ["Day of:", "build the board, chill drinks, and leave 30 minutes free before guests arrive to get ready yourself."], ["Work backward from start time.", "Write down when each dish needs to go in, come out, or be plated."], ["Use the to-do list.", "Add due dates in BoardCraft so overdue tasks stand out."]] });
+tips.push({ title: "Hosting & guests", icon: "&#x1F942;", bg: "#3a1a2b", items: [["Plan for 10% more guests than RSVPs.", "Someone always brings a friend."], ["Ask about allergies on the invite.", "A quick note in the RSVP message saves surprises."], ["Set up stations, not one crowded table.", "Put food, drinks and desserts in different spots so people mingle."], ["Greet, then hand off.", "Point arriving guests to the drinks so you can get back to the door."], ["Have a plan for leftovers.", "Keep to-go containers or bags ready so guests can take a little home."], ["Send a thank-you update.", "A short note the day after makes guests feel special, and you can send it from the Guests tab in BoardCraft."], ["Enjoy your own party.", "Anything not done by the time guests arrive doesn't need doing."]] });
+tips.push({ title: "Table styling & decor", icon: "&#x1F56F;", bg: "#2c2440", items: [["Pick 2 or 3 colors and repeat them.", "In napkins, flowers and even the food (red grapes, figs, pomegranate for a jewel-tone table)."], ["Fresh herbs are the cheapest upgrade.", "Tuck rosemary and thyme sprigs around the board for green and fragrance."], ["Edible flowers make it special.", "Pansies or violas scattered on top look magical in photos."], ["Layer your table.", "A runner or butcher paper under the board, then the board, then small risers for height."], ["Use what you have.", "Cake stands, cutting boards and baking sheets lined with parchment all work as serving pieces."], ["Light matters.", "Candles or string lights at dusk make even a simple spread feel elegant. Keep open flames away from paper and greenery."], ["Take your photo before guests arrive.", "The board never looks as good as it does the minute it's finished."]] });
+tips.push({ title: "Drinks", icon: "&#x1F377;", bg: "#3a1a2b", items: [["Plan about 1 drink per guest per hour,", "plus water for everyone."], ["A bottle of wine pours about 5 glasses.", "A 3-hour party of 12 wine drinkers needs roughly 7 bottles."], ["Ice: about 1 pound per guest,", "more in summer."], ["Make one signature drink in a big batch.", "A pitcher or dispenser saves you from playing bartender all night."], ["Offer a great non-alcoholic option.", "Sparkling water with citrus and herbs looks just as festive."], ["Pair simply.", "Bubbly goes with almost everything on a board; light reds suit salami; crisp whites suit goat cheese."], ["Chill bottles in a tub of ice and water,", "not just ice. They cool in about 20 minutes."]] });
+tips.push({ title: "Budget savers", icon: "&#x1F4B0;", bg: "#12352f", items: [["Splurge on one star cheese,", "then fill out the board with budget-friendly ones."], ["Stretch with produce.", "Grapes, apple slices, cucumbers and carrots fill space for a fraction of the cost of meat and cheese."], ["Buy cheese in blocks and slice it yourself.", "Pre-sliced costs much more per pound."], ["Check warehouse stores and discount grocers", "for nuts, crackers, olives and jams."], ["Make one thing from scratch.", "A homemade dip or spiced nuts feels special and costs little."], ["Borrow, reuse or thrift serving pieces", "instead of buying new ones for one party."], ["Use the Cost tab.", "It adds up your board before you shop, so you can swap pricey items early."]] });
+
 var seedPosts = [
   {
     id: 1,

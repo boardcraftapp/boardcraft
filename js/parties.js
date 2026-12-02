@@ -141,7 +141,13 @@ function renderHome() {
     );
   }).join("");
 
-  var tip = tips[new Date().getDate() % tips.length];
+  // Tip of the day: one single tip, picked from every card (topic cards count each of their items).
+  var pool = [];
+  tips.forEach(function (t) {
+    if (t.items) t.items.forEach(function (it) { pool.push({ content: it[0] + " " + it[1] }); });
+    else pool.push(t);
+  });
+  var tip = pool[Math.floor(Date.now() / 86400000) % pool.length];
   var post = blogPosts[tip.blog !== undefined ? tip.blog : new Date().getDate() % blogPosts.length];
   var tipText = String(tip.content || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   if (!tipText && tip.pairings) tipText = tip.pairings.slice(0, 2).map(function (x) { return x.cheese + " with " + x.pair; }).join(". ") + ".";

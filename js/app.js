@@ -990,7 +990,9 @@ function initTips() {
   tips.forEach(function (tip, i) {
     var card = document.createElement("div");
     card.className = "tip-card";
-    var body = tip.content;
+    var body = tip.items
+      ? "<ul>" + tip.items.map(function (it) { return "<li><strong>" + esc(it[0]) + "</strong> " + esc(it[1]) + "</li>"; }).join("") + "</ul>"
+      : tip.content;
     if (tip.blog !== undefined && blogPosts[tip.blog])
       body += '<p class="tip-blog"><a href="' + esc(blogPosts[tip.blog].url) + '" target="_blank" rel="noopener">Read more: ' + esc(blogPosts[tip.blog].title) + " &rarr;</a></p>";
     if (tip.pairings)
