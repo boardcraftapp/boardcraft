@@ -155,7 +155,13 @@ function renderHome() {
   var rs = Store.get("rsvpSummary", null);
   var rsvpStat = rs && rs.total ? "<span>" + rs.people + " coming</span>" : "";
 
+  var showIntro = !introDismissed();
   el.innerHTML =
+    (showIntro
+      ? '<section class="intro" id="homeIntro"><h2>Welcome to BoardCraft.</h2><p>Start with the perfect charcuterie board: how much to buy, what goes on it, and how to arrange it. ' +
+        "Then plan the rest of the party in one place, from guest list and RSVPs to recipes, shopping, budget and to-dos.</p>" +
+        '<button class="pill-btn" onclick="dismissIntro()">Got it</button></section>'
+      : "") +
     '<p class="hello">Let\'s get this party planned!</p>' +
     '<section class="event">' +
     countdown +
@@ -197,6 +203,16 @@ function renderHome() {
   if (label) label.textContent = p.name;
   homePane(Store.get("homePane", "todo"));
   renderTodos();
+}
+
+// ---------- welcome intro (hidden once dismissed, on this device) ----------
+function introDismissed() {
+  try { return localStorage.getItem("boardcraft:introSeen") === "1"; } catch (e) { return false; }
+}
+function dismissIntro() {
+  try { localStorage.setItem("boardcraft:introSeen", "1"); } catch (e) {}
+  var el = document.getElementById("homeIntro");
+  if (el) el.remove();
 }
 
 // ---------- to-do list (one per party) ----------
