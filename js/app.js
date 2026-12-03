@@ -845,7 +845,7 @@ function initTools() {
   var grid = document.getElementById("toolsGrid");
   toolsList.forEach(function (tool) {
     var card = document.createElement("div");
-    card.className = "tool-card";
+    card.className = "tool-card" + (tool.img ? " has-img" : "");
     var action = tool.picks
       ? '<div class="tool-picks">' + tool.picks.map(function (pk) {
           return '<a class="tool-link" href="' + esc(amazonLink(pk)) + '" target="_blank" rel="sponsored noopener">' + esc(pk.name) + " &rarr;</a>";
@@ -854,7 +854,7 @@ function initTools() {
       ? '<a class="tool-link" href="' + esc(amazonLink(tool)) + '" target="_blank" rel="sponsored noopener">Shop on Amazon &rarr;</a>'
       : '<span class="tool-nolink">Find it at the grocery store</span>';
     card.innerHTML =
-      '<div class="tool-icon">' + tool.icon + '</div><div class="tool-name">' + tool.name + '</div><div class="tool-desc">' + tool.desc +
+      (tool.img ? '<img class="tool-img" src="' + esc(tool.img) + '" alt="" loading="lazy" width="480" height="480">' : '<div class="tool-icon">' + tool.icon + "</div>") + '<div class="tool-name">' + tool.name + '</div><div class="tool-desc">' + tool.desc +
       '</div><div class="tool-cat">' + tool.cat + "</div>" + action;
     grid.appendChild(card);
   });
