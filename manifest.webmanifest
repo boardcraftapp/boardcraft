@@ -1,0 +1,18 @@
+{
+  "name": "BoardCraft",
+  "short_name": "BoardCraft",
+  "description": "Plan the party. Craft the moment. Boards, quantities, shopping lists and more, by Quinn & Co.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1420",
+  "theme_color": "#1a1420",
+  "categories": ["food", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
